@@ -147,7 +147,7 @@ export function WhySolid() {
                 {(row) => (
                   <div class={styles.tableRow}>
                     <dt class={styles.mono}>{row().name}</dt>
-                    <dd class={[styles.mono, styles.result]}>{t(row().result)}</dd>
+                    <dd class={styles.result}>{t(row().result)}</dd>
                   </div>
                 )}
               </For>

@@ -130,10 +130,11 @@
 }
 .tableRow:last-child { border-bottom: 0; }
 .tableRow dt { color: var(--color-text); }
+/* The result reads as prose, on the same font, size and colour as the paragraph copy; only the identifier stays mono. */
 .result {
   margin: 0;
   text-align: end;
-  color: var(--accent);
+  color: var(--color-text-muted);
 }
 
 /* --- Effect flow and action timeline: a vertical rail with one dot per step --------------------- */
