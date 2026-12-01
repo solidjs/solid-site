@@ -2840,6 +2840,32 @@ const utilities: Array<Resource> = [
     categories: [ResourceCategory.UI],
     added_at: 1795132800000,
   },
+  {
+    link: 'https://eveningwater.github.io/ew-solid-ui/#/',
+    title: 'ew-solid-ui',
+    description:
+      '94 production-ready core components, plus ProComponents, bits effects and ECharts charts — 5 themes, built-in zh/en copy and no CSS-in-JS runtime. Tree-shakeable, fully typed, keyboard and screen-reader friendly.',
+    author: 'eveningwater',
+    author_url: 'https://github.com/eveningwater/ew-solid-ui',
+    keywords: ['components', 'ui', 'charts', 'echarts', 'themes', 'accessible'],
+    official: false,
+    type: PackageType.Library,
+    categories: [ResourceCategory.UI],
+    added_at: 1796039701143,
+  },
+  {
+    link: 'https://github.com/veniameen/gotipe/tree/main/packages/solid',
+    title: '@gotipe/solid',
+    description:
+      'MIT Solid adapter for GoTipe with editor lifecycle hooks and reactive state accessors. The host renders and mounts the document.',
+    author: 'veniameen',
+    author_url: 'https://github.com/veniameen',
+    keywords: ['editor', 'gotipe', 'adapter'],
+    official: false,
+    type: PackageType.Package,
+    categories: [ResourceCategory.AddOn],
+    added_at: 1796074352404,
+  },
 ];
 
 export default utilities;
