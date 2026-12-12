@@ -3,12 +3,15 @@
  *
  *   GET /api/stats   serves the GitHub and npm numbers shown on the home page, read from the STATS KV namespace
  *   cron (daily)     refreshes those numbers from GitHub and npm and writes them to KV
+ *   /api/store/*     the store: Printful products, shipping quotes, Stripe checkout and order webhook (worker/store/)
  *
  * Every other request goes straight to the static assets. Visitors never call GitHub or npm themselves, so the
  * numbers load instantly and GitHub's per-IP rate limit does not apply.
  */
 
-interface Env {
+import { handleStore, type StoreEnv } from "./store/index.ts";
+
+interface Env extends StoreEnv {
   ASSETS: Fetcher;
   STATS: KVNamespace;
   /** Optional secret (`wrangler secret put GITHUB_TOKEN`): authenticated calls get a far higher GitHub rate limit. */
@@ -104,7 +107,9 @@ async function handleStats(request: Request, env: Env, ctx: ExecutionContext): P
 
 export default {
   async fetch(request, env, ctx) {
-    if (new URL(request.url).pathname === "/api/stats") return handleStats(request, env, ctx);
+    const { pathname } = new URL(request.url);
+    if (pathname === "/api/stats") return handleStats(request, env, ctx);
+    if (pathname.startsWith("/api/store/")) return handleStore(request, env);
     return env.ASSETS.fetch(request);
   },
   async scheduled(_controller, env, ctx) {

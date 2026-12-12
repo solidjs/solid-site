@@ -7,7 +7,7 @@ import { Section } from "../components/Section";
 import { Skeleton } from "../components/store/Skeleton";
 import { URLS } from "../site";
 
-// Products are fetched from Shopify in the browser, so the prerendered page is just the shell and a skeleton.
+// Products are fetched from the store API (Printful, via our Worker) in the browser, so the prerendered page is just the shell and a skeleton.
 const Shelf = clientOnly(() => import("../components/store/Shelf"));
 
 const DESCRIPTION = "Stickers and swag from the Solid Store. All profits go to Solid's Open Collective.";

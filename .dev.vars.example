@@ -1,0 +1,10 @@
+# Copy to .dev.vars for `wrangler dev` (never commit .dev.vars). In production these are Worker secrets:
+#   wrangler secret put PRINTFUL_TOKEN
+#   wrangler secret put STRIPE_SECRET_KEY
+#   wrangler secret put STRIPE_WEBHOOK_SECRET
+# See "The store" in README.md.
+PRINTFUL_TOKEN=
+STRIPE_SECRET_KEY=sk_test_
+STRIPE_WEBHOOK_SECRET=whsec_
+# Leave orders as drafts (never charged or shipped) while testing:
+PRINTFUL_CONFIRM=false

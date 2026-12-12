@@ -1,7 +1,7 @@
 import { Repeat } from "solid-js";
 import styles from "./Store.module.css";
 
-/** Placeholder cards: the prerendered page, and the wait for Shopify. */
+/** Placeholder cards: the prerendered page, and the wait for the product list. */
 export function Skeleton() {
   return (
     <ul class={styles.grid} aria-hidden="true">

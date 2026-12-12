@@ -37,6 +37,7 @@ pnpm dev
 | `pnpm dev` | Vite dev server |
 | `pnpm build` | Prerenders every page to `dist/client`. `prebuild` generates `public/rss.xml` from `src/blog/posts.ts`; `postbuild` adds the hand-written `.tsx` pages to the generated `sitemap.xml` |
 | `pnpm preview` | Serve the production build locally |
+| `pnpm test` | Runs the store Worker's tests (`tests/`, Node's built-in runner) |
 | `pnpm type:check` | `tsc --noEmit` for the site and the worker |
 | `pnpm deploy` | Build, then `wrangler deploy` to production |
 | `pnpm deploy:preview` | Build, then `wrangler versions upload` (preview version, not promoted) |
@@ -55,6 +56,25 @@ The site is fully static: no server code and no data fetching required for first
 ### Blog drafts
 
 Set `draft: true` on a post in `src/blog/posts.ts`. Drafts are left out of listings, RSS and the sitemap, and are rendered `noindex`. Remove the flag (and set the real date) to publish.
+
+### The store
+
+`/store` sells print-on-demand merch worldwide. Printful holds the products and prints and ships the orders, Stripe takes the payment, and the Worker (`worker/store/`) connects them. Nothing in the browser talks to Printful or Stripe directly except the redirect to Stripe's payment page.
+
+- **Browser** (`src/components/store/Shelf.tsx`, `src/store/shop.ts`): product grid, a cart kept in `localStorage`, a "ship to" country (and state) picker, and a shipping method list.
+- **Worker** (`/api/store/*`): `products` and `countries` (read from Printful, cached in KV), `shipping` (Printful rates), `checkout` (creates a Stripe Checkout Session) and `webhook` (Stripe reports a payment, the Worker places and confirms the Printful order). Prices are never taken from the browser; the Worker looks every variant up again.
+- **Money**: the customer pays Stripe, which pays out to the Stripe account that owns the secret key. Printful charges the payment method on its billing page when an order is confirmed, so the difference is the profit.
+
+Setup, once:
+
+1. In Printful, create an API/manual-order store, add the products (sync products with designs and mockups), set retail prices, and add a payment method under Billing.
+2. Create a private token in the Printful developer portal with the `sync_products/read` and `orders` scopes (plus `orders/read` if you want to inspect orders).
+3. In Stripe, add a webhook endpoint at `https://<site host>/api/store/webhook` for the events `checkout.session.completed` and `checkout.session.async_payment_succeeded`, and copy its signing secret.
+4. Store the secrets on the Worker: `wrangler secret put PRINTFUL_TOKEN`, `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` (add `PRINTFUL_STORE_ID` only for an account-level token). Until they exist, `/store` shows "The store is not open yet".
+5. Check the Printful side with `PRINTFUL_TOKEN=... node scripts/check-printful.ts` (lists the products and asks for sample shipping quotes; creates nothing).
+6. Test the whole flow first with Stripe test keys and `PRINTFUL_CONFIRM=false`, which leaves orders as drafts that are never charged or shipped, then remove that variable. Copy `.dev.vars.example` to `.dev.vars` for `wrangler dev`.
+
+If Printful rejects an order (for example a variant was discontinued after payment), the webhook answers with an error, Stripe retries for up to three days, and the reason is in `wrangler tail`. Sales tax and VAT are not handled yet: Stripe Tax or a manual process has to be added before selling in places that require collection.
 
 ### Live REPL on the homepage
 

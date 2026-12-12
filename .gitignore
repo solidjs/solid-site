@@ -167,3 +167,6 @@ vite.config.ts.timestamp-*.mjs
 
 # End of https://www.gitignore.io/api/osx,node,macos
 .wrangler/
+
+# Local secrets for `wrangler dev`
+.dev.vars
