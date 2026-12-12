@@ -21,6 +21,7 @@ export default function Document(props: ParentProps) {
         <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#03152c" media="(prefers-color-scheme: dark)" />
         <link rel="alternate" type="application/rss+xml" title="Solid Blog" href="/rss.xml" />
+        <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
         {/* No-JS fallback: follows the operating system. The script below then follows the site's own theme. */}
         <link rel="icon" type="image/svg+xml" href={FAVICON_LIGHT} media="(prefers-color-scheme: light)" data-favicon />
         <link rel="icon" type="image/svg+xml" href={FAVICON_DARK} media="(prefers-color-scheme: dark)" data-favicon />
