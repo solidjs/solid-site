@@ -38,9 +38,9 @@ export default function Layout(props: ParentProps) {
         <Meta property="og:url" content={canonicalUrl()} />
         <Meta property="og:type" content="website" />
         <Meta name="twitter:card" content="summary_large_image" />
-        <Show when={englishCopy()}>
-          <Meta name="robots" content="noindex, follow" />
-        </Show>
+        {/* Indexable by default. The English copies of posts are noindexed; drafts and the 404 page set their own, and
+            the more specific tag wins because meta tags are keyed by name. */}
+        <Meta name="robots" content={englishCopy() ? "noindex, follow" : "index, follow"} />
         <Meta property="og:locale" content={locale().ogLocale} />
         {/* Open Graph lists the other languages a page exists in. */}
         <Show when={!isPost()}>
