@@ -24,8 +24,8 @@ const utilities: Array<Resource> = [
     categories: [ResourceCategory.Routers],
   },
   {
-    link: 'https://github.com/solidjs/solid/blob/main/packages/solid-element',
-    title: 'solid-element',
+    link: 'https://github.com/solidjs/solid/blob/main/packages/element',
+    title: 'element',
     description: 'Extensions to Solid.js that add a Web Component wrapper.',
     author: 'Ryan Carniato',
     author_url: 'https://github.com/ryansolid',
