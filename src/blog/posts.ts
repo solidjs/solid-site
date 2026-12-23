@@ -23,7 +23,7 @@ export interface Post {
   readingMinutes?: number;
 }
 
-const img = (slug: string, file = "header.png") => `/img/blog/${slug}/${file}`;
+const img = (slug: string, file = "header.webp") => `/img/blog/${slug}/${file}`;
 const RYAN = "https://www.github.com/ryansolid";
 const CORE = "https://www.solidjs.com";
 
