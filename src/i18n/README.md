@@ -27,7 +27,7 @@ That is all. The language switcher appears in the header once there is more than
 - Every page is also served under the prefix (`/about` and `/fr/about`) from the same component.
 - `Link` and `Button` add the prefix to internal links, so visitors stay in their language.
 - `<html lang>` and `dir`, `og:locale`, a canonical URL and `hreflang` alternates (with `x-default`) are set per page.
-- The build prerenders `/fr/...`, adds it to `sitemap.xml`, and repeats the `_headers` Content-Security-Policy rules
+- The build prerenders `/fr/...`, adds it to `sitemap.xml`, and repeats the `_headers` Content-Security-Policy rules (with a `:locale` placeholder, because Cloudflare allows only 100 rules)
   for it (`scripts/patch-headers.ts`), so `/fr/` gets the REPL policy that `/` has.
 - Open Graph cards are shared by every language of a page.
 
@@ -36,6 +36,14 @@ That is all. The language switcher appears in the header once there is more than
 French (`messages/fr.ts`) covers the whole site except the long blog articles: every page, the navigation, the footer, and the Code of Conduct (`src/routes/fr/code-of-conduct.mdx`, a full translation that replaces the generated copy). Blog articles stay in English and show a note saying so; their listings, dates and labels are translated. The catalog was written by an AI translator and needs a native French speaker's review.
 
 In development, `window.__i18nMissing` lists every string a translated page asked for that the catalog does not have.
+
+## Italian, German, Spanish and Portuguese
+
+Italian (`messages/it.ts`), German (`messages/de.ts`), Spanish (`messages/es.ts`) and Portuguese (`messages/pt.ts`) cover the same ground as French: every page, the navigation, the footer and the Code of Conduct (`src/routes/it/` and `src/routes/de/`). Blog articles stay in English. Both catalogs were written by an AI translator and need a native speaker's review (`TODO(content): review` in each file). Italian uses the informal imperative, German uses "du". Spanish is neutral international Spanish; Portuguese is Brazilian (`pt-BR`).
+
+## Chinese, Japanese, Korean, Bangla, Russian and Indonesian
+
+`messages/{zh,ja,ko,bn,ru,id}.ts` and `src/routes/{zh,ja,ko,bn,ru,id}/code-of-conduct.mdx` follow the same pattern: whole site except blog articles, AI-translated, `TODO(content): review` in each catalog. Chinese is Simplified (`zh-CN`). Geist has no CJK or Bengali glyphs, so those pages use the system fallback font. The catalogs have no plural forms, so count strings such as "{n} posts" read as a label (Russian: "Записей: {n}").
 
 ## Translating text in components
 

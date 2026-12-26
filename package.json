@@ -20,27 +20,27 @@
     "og": "node scripts/generate-og.ts && node scripts/generate-llms.ts"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource-variable/geist-mono": "^5.3.1",
-    "@kobalte/core": "2.1.0",
+    "@fontsource-variable/geist": "^6.0.0",
+    "@fontsource-variable/geist-mono": "^6.0.0",
+    "@kobalte/core": "2.1.2",
     "@kobalte/solidbase": "3.0.0",
     "@solidjs/meta": "2.0.0",
     "@solidjs/router": "2.0.1",
-    "@solidjs/web": "2.0.5",
-    "solid-js": "2.0.5",
+    "@solidjs/web": "2.0.6",
+    "solid-js": "2.0.6",
     "solid-repl": "1.0.1"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261210.1",
+    "@cloudflare/workers-types": "^5.20261223.1",
     "@fontsource/geist": "^5.3.1",
-    "@iconify-json/lucide": "^1.2.165",
-    "@iconify-json/simple-icons": "^1.2.106",
+    "@iconify-json/lucide": "^1.2.169",
+    "@iconify-json/simple-icons": "^1.2.107",
     "@solidjs/ogp": "0.1.0",
     "@solidjs/vite-plugin": "3.0.1",
     "esbuild": "^0.28.2",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.2",
-    "wrangler": "^4.173.1"
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0"
   },
   "packageManager": "pnpm@10.17.1"
 }
