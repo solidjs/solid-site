@@ -23,7 +23,7 @@ Docs and the tutorial live at [docs.solidjs.com](https://docs.solidjs.com) and [
 
 ## Getting started
 
-Requires Node 22.18 or newer (the build scripts run `.ts` files directly; see `.nvmrc`) and [pnpm](https://pnpm.io/installation).
+Requires Node 22.19 or newer (the build scripts run `.ts` files directly; see `.nvmrc`) and [pnpm](https://pnpm.io/installation).
 
 ```sh
 pnpm install
@@ -84,7 +84,7 @@ Theme switching is ours, not SolidBase's: a small inline script in `src/Document
 
 ## Deployment
 
-`wrangler.jsonc` serves `dist/client` as Cloudflare static assets. Log in with `pnpm wrangler login`, then `pnpm deploy`. If you build on Cloudflare's CI, set `NODE_VERSION` to 22.18 or newer.
+`wrangler.jsonc` serves `dist/client` as Cloudflare static assets. Log in with `pnpm wrangler login`, then `pnpm deploy`. If you build on Cloudflare's CI, set `NODE_VERSION` to 22.19 or newer.
 
 ### Home page numbers (Worker and KV)
 
