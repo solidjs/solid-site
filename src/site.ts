@@ -23,7 +23,7 @@ export const LICENSE_URL = "https://github.com/solidjs/solid/blob/main/LICENSE";
 /** Solid 2.0, now live. */
 export const SOLID_2 = {
   /** Current stable release of solid-js; keep in step with the solid-js version in package.json. */
-  version: "2.0.5",
+  version: "2.0.6",
   installCommand: "npm install solid-js @solidjs/web",
   migrationGuide: "https://docs.solidjs.com/migration/from-solid-1/",
 } as const;
