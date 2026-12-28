@@ -56,6 +56,22 @@ function DesktopNav() {
   // throws PRIMITIVE_IN_EFFECT_CALLBACK when Portal reads it (it creates a memo in an effect callback), which halts
   // reactivity and leaves menus "open" but empty. Our own lazy getter over a plain variable wins over Kobalte's and
   // creates nothing, and the content still mounts inside the viewport so focus stays within the menu.
+  // Kobalte treats a hover like a keyboard open: it focuses the trigger, then the menu, then the first item
+  // (https://github.com/kobaltedev/kobalte/issues/991). Focus still moves, but while the last input was a mouse the
+  // focus ring and item highlight are hidden (see Header.module.css), so hovering no longer looks like the focus
+  // is jumping around. Any key press switches back to the normal keyboard styling.
+  onSettled(() => {
+    const root = document.documentElement;
+    const toPointer = (e: PointerEvent) => { if (e.pointerType !== "touch") root.dataset.input = "pointer"; };
+    const toKeyboard = () => { root.dataset.input = "keyboard"; };
+    document.addEventListener("pointermove", toPointer, true);
+    document.addEventListener("keydown", toKeyboard, true);
+    return () => {
+      document.removeEventListener("pointermove", toPointer, true);
+      document.removeEventListener("keydown", toKeyboard, true);
+      delete root.dataset.input;
+    };
+  });
   let viewportEl: HTMLElement | undefined;
   const portalProps = { get mount() { return viewportEl; } };
   // Kobalte anchors the shared dropdown viewport to the whole menu bar, which centres it under the bar. Anchor it to
