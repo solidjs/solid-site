@@ -6,6 +6,8 @@
 @media (prefers-reduced-motion: reduce) { .header, .bar, .badge, .drawer, .overlay { transition: none; } }
 .brand { display: inline-flex; align-items: flex-end; gap: 0.4rem; text-decoration: none; border-radius: var(--radius-sm); }
 /* The yellow "2.0" tag from the Solid 2.0 launch lockup, sitting on the wordmark's baseline. */
+/* "2.0" is generated content so it is not read as the link's visible label (which would have to match its accessible name). */
+.badge::after { content: "2.0"; }
 .badge { margin-bottom: 0.3rem; padding: 0.12rem 0.38rem; border-radius: 0.25rem; background: var(--color-launch-yellow); color: var(--color-graphite); font-family: var(--font-mono); font-size: 0.8125rem; font-weight: var(--weight-semibold); line-height: 1.15; font-variant-numeric: slashed-zero; font-feature-settings: "zero"; transition: font-size var(--header-motion), padding var(--header-motion), margin-bottom var(--header-motion); }
 /* Everything in the logo shrinks 10% while the header floats. */
 .header[data-scrolled] .badge { margin-bottom: 0.27rem; padding: 0.108rem 0.342rem; font-size: 0.73125rem; }

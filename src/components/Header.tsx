@@ -276,7 +276,7 @@ export function Header() {
       <div class={styles.bar}>
         <a href={localePath("/")} class={styles.brand} aria-label={t("{name} home", { name: SITE_NAME })}>
           <Logo height={scrolled() ? 28.8 : 38.4} wordScale={0.85} wordmark={scrolled() || !isHome()} />
-          <div class={styles.badge} aria-hidden="true">2.0</div>
+          <div class={styles.badge} aria-hidden="true" />
         </a>
         <div class={styles.desktop}>
           <DesktopNav />
