@@ -6,6 +6,8 @@
 @media (prefers-reduced-motion: reduce) { .header, .bar, .badge, .drawer, .overlay { transition: none; } }
 .brand { display: inline-flex; align-items: flex-end; gap: 0.4rem; text-decoration: none; border-radius: var(--radius-sm); }
 /* The yellow "2.0" tag from the Solid 2.0 launch lockup, sitting on the wordmark's baseline. */
+/* "2.0" is generated content so it is not read as the link's visible label (which would have to match its accessible name). */
+.badge::after { content: "2.0"; }
 .badge { margin-bottom: 0.3rem; padding: 0.12rem 0.38rem; border-radius: 0.25rem; background: var(--color-launch-yellow); color: var(--color-graphite); font-family: var(--font-mono); font-size: 0.8125rem; font-weight: var(--weight-semibold); line-height: 1.15; font-variant-numeric: slashed-zero; font-feature-settings: "zero"; transition: font-size var(--header-motion), padding var(--header-motion), margin-bottom var(--header-motion); }
 /* Everything in the logo shrinks 10% while the header floats. */
 .header[data-scrolled] .badge { margin-bottom: 0.27rem; padding: 0.108rem 0.342rem; font-size: 0.73125rem; }
@@ -87,6 +89,9 @@
 .item { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.6rem 0.7rem; border-radius: var(--radius-md); color: var(--color-text); text-decoration: none; outline: none; }
 .item[data-highlighted], .item:hover { background: var(--color-surface-hover); }
 .item[data-highlighted]:focus-visible, .item:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: -2px; }
+/* While the mouse is in use, Kobalte's hover-driven focus must not show: no ring, and only the hovered item is lit. */
+:global(html[data-input="pointer"]) .menu :focus-visible { outline: none; }
+:global(html[data-input="pointer"]) .item[data-highlighted]:not(:hover) { background: none; }
 .item[aria-current="page"] .itemLabel { color: var(--color-brand-text); }
 .itemIcon { display: inline-grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: var(--radius-sm); background: var(--color-brand-subtle); color: var(--color-brand-text); }
 .itemText { display: flex; flex-direction: column; gap: 0.125rem; min-width: 0; }

@@ -1,6 +1,6 @@
 import { For } from "solid-js";
 import { useI18n } from "../i18n";
-import { COPYRIGHT_HOLDER, COPYRIGHT_YEAR, FOOTER_COLUMNS, isExternalHref, LICENSE_URL, SITE_NAME, SOCIAL_LINKS, SOLID_2 } from "../site";
+import { COPYRIGHT_HOLDER, COPYRIGHT_YEAR, FOOTER_COLUMNS, isExternalHref, LICENSE_URL, SOCIAL_LINKS, SOLID_2 } from "../site";
 import { Container } from "./Container";
 import { Icon } from "./Icon";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -18,7 +18,7 @@ export function Footer() {
       <Container size="wide">
         <div class={styles.panel}>
           <div class={styles.top}>
-            <a href={localePath("/")} aria-label={t("{name} home", { name: SITE_NAME })} class={styles.stat}>
+            <a href={localePath("/")} class={styles.stat}>
               <span class={styles.statValue}>{SOLID_2.version}</span>
               <span class={styles.statLabel}>{t("Solid 2.0 is live")}</span>
             </a>

@@ -47,7 +47,7 @@
 }
 [data-poster] .play:hover .playIcon { transform: scale(1.06); background: var(--color-brand); }
 [data-poster] .openLink { color: color-mix(in srgb, var(--color-hero-text) 85%, transparent); text-shadow: 0 1px 6px color-mix(in srgb, var(--color-graphite) 80%, transparent); }
-.openLink { position: absolute; right: 0.75rem; bottom: 0.5rem; font-size: var(--text-xs); color: var(--color-text-muted); }
+.openLink { position: absolute; right: 0.75rem; bottom: 0.25rem; display: inline-flex; align-items: center; min-height: 1.5rem; font-size: var(--text-xs); color: var(--color-text-muted); }
 
 .tweet { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding: 1rem 1.25rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); font-style: normal; }
 .tweet p { flex: 1; min-width: 10rem; }

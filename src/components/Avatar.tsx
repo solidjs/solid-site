@@ -17,7 +17,7 @@ const initials = (name: string) =>
 export function Avatar(props: AvatarProps) {
   return (
     <Image fallbackDelay={0} class={[styles.avatar, props.class]} style={{ "--avatar-size": `${props.size ?? 48}px` }}>
-      <Image.Img class={styles.img} src={props.src} alt={props.name} loading="lazy" decoding="async" />
+      <Image.Img class={styles.img} src={props.src} alt={props.name} width={props.size ?? 48} height={props.size ?? 48} loading="lazy" decoding="async" />
       <Image.Fallback class={styles.fallback} aria-hidden="true">{initials(props.name)}</Image.Fallback>
     </Image>
   );
