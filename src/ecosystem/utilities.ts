@@ -2910,6 +2910,19 @@ const utilities: Array<Resource> = [
     categories: [ResourceCategory.UI],
     added_at: 1798302152418,
   },
+  {
+    link: 'https://email-validation.org/docs/guides/solidstart/',
+    title: '@email-validation/solidstart',
+    description:
+      'Checks inside a SolidStart server action that the email address of a form can receive mail, and returns an error the form can show. For SolidStart 1.3.5+ and 2.0.6+. Needs an email-validation.org API key.',
+    author: 'email-validation.org',
+    author_url: 'https://github.com/email-validation-dev',
+    keywords: ['email', 'validation', 'form', 'action', 'solidstart'],
+    official: false,
+    type: PackageType.Package,
+    categories: [ResourceCategory.AddOn],
+    added_at: 1798882075827,
+  },
 ];
 
 export default utilities;
